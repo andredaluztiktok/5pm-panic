@@ -3,92 +3,66 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The 3-Ingredient Dinner Generator</title>
+    <title>Panic Plate | 3-Ingredient Dinner Solver</title>
     <style>
-        :root {
-            --primary: #ff4757;
-            --dark: #2f3542;
-            --light: #ffffff;
-        }
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background-color: var(--dark);
-            color: var(--light);
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            height: 100vh;
-            margin: 0;
-            text-align: center;
-        }
-        .container {
-            max-width: 400px;
-            padding: 20px;
-            border-radius: 15px;
-            background: rgba(255, 255, 255, 0.05);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-        }
-        h1 { font-size: 1.8rem; margin-bottom: 10px; }
-        p { color: #a4b0be; margin-bottom: 25px; }
-        #recipe-box {
-            min-height: 150px;
-            margin-bottom: 20px;
-            padding: 15px;
-            border: 2px dashed #57606f;
-            border-radius: 10px;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        .recipe-title { font-weight: bold; font-size: 1.2rem; color: var(--primary); margin-bottom: 5px; }
-        .ingredients { font-style: italic; font-size: 0.9rem; }
-        button {
-            background-color: var(--primary);
-            color: white;
-            border: none;
-            padding: 15px 30px;
-            font-size: 1rem;
-            font-weight: bold;
-            border-radius: 50px;
-            cursor: pointer;
-            transition: transform 0.2s;
-        }
-        button:hover { transform: scale(1.05); }
-        button:active { transform: scale(0.95); }
+        :root { --primary: #ff4757; --dark: #1e272e; --card: #2f3542; }
+        body { font-family: 'Segoe UI', sans-serif; background: var(--dark); color: white; margin: 0; display: flex; justify-content: center; align-items: center; height: 100vh; }
+        .app { width: 90%; max-width: 450px; background: var(--card); padding: 30px; border-radius: 20px; box-shadow: 0 20px 50px rgba(0,0,0,0.5); text-align: center; }
+        h1 { font-size: 2rem; margin: 0; color: var(--primary); }
+        p { color: #ced4da; font-size: 0.9rem; margin-bottom: 30px; }
+        #result { min-height: 120px; padding: 20px; border: 1px solid #57606f; border-radius: 12px; margin-bottom: 25px; background: rgba(0,0,0,0.2); transition: all 0.3s ease; }
+        .meal-name { font-size: 1.4rem; font-weight: bold; margin-bottom: 10px; display: block; }
+        .ingredients-list { font-size: 0.95rem; color: #ffa502; font-style: italic; }
+        button { background: var(--primary); color: white; border: none; padding: 18px 40px; border-radius: 50px; font-size: 1.1rem; font-weight: 800; cursor: pointer; width: 100%; transition: 0.2s; box-shadow: 0 4px 15px rgba(255, 71, 87, 0.4); }
+        button:hover { transform: translateY(-2px); background: #ff6b81; }
+        .footer-link { margin-top: 20px; display: block; color: #747d8c; text-decoration: none; font-size: 0.8rem; }
     </style>
 </head>
 <body>
 
-<div class="container">
-    <h1>5 PM Panic?</h1>
-    <p>Zero effort. 3 ingredients. Dinner solved.</p>
+<div class="app">
+    <h1>Panic Plate</h1>
+    <p>Daily global solution for "What's for dinner?"</p>
     
-    <div id="recipe-box">
-        <div id="display">Click the button for a random 3-ingredient meal idea!</div>
+    <div id="result">
+        <span style="color: #747d8c;">Hit the button to solve your dinner panic...</span>
     </div>
 
-    <button onclick="getRecipe()">Solve Dinner</button>
+    <button onclick="solveDinner()">SOLVE DINNER</button>
+    
+    <a href="#" class="footer-link">Buy Me A Coffee ☕</a>
 </div>
 
 <script>
     const recipes = [
         { title: "Cacio e Pepe", ingredients: "Pasta, Pecorino Cheese, Black Pepper" },
         { title: "Black Bean Tacos", ingredients: "Tortillas, Canned Black Beans, Salsa" },
-        { title: "BBQ Chicken Thighs", ingredients: "Chicken Thighs, BBQ Sauce, Sweet Potato" },
+        { title: "Honey Garlic Salmon", ingredients: "Salmon Fillet, Honey, Soy Sauce" },
         { title: "Pesto Pasta", ingredients: "Pasta, Jarred Pesto, Cherry Tomatoes" },
-        { title: "Fancy Grilled Cheese", ingredients: "Sourdough, Brie Cheese, Green Apple" },
         { title: "Egg Fried Rice", ingredients: "Leftover Rice, Eggs, Soy Sauce" },
         { title: "Sheet Pan Sausage", ingredients: "Sausage Links, Bell Peppers, Onions" },
-        { title: "Grown-up Quesadilla", ingredients: "Tortilla, Goat Cheese, Spinach" }
+        { title: "Caprese Salad", ingredients: "Mozzarella, Tomatoes, Fresh Basil" },
+        { title: "Creamy Tomato Soup", ingredients: "Canned Tomatoes, Heavy Cream, Garlic" },
+        { title: "Peanut Noodles", ingredients: "Noodles, Peanut Butter, Soy Sauce" },
+        { title: "Tuna Melt", ingredients: "Canned Tuna, Mayo, Sliced Bread" },
+        { title: "Baked Potato Bar", ingredients: "Large Potato, Shredded Cheese, Bacon Bits" },
+        { title: "Quesadilla", ingredients: "Flour Tortilla, Shredded Cheese, Jalapeños" },
+        { title: "Avocado Toast", ingredients: "Bread, Avocado, Chili Flakes" },
+        { title: "Sausage & Cabbage", ingredients: "Sausage, Cabbage, Mustard" },
+        { title: "Chickpea Salad", ingredients: "Canned Chickpeas, Lemon, Parsley" },
+        { title: "Steak & Asparagus", ingredients: "Steak Tips, Asparagus, Butter" },
+        { title: "Gnocchi & Brown Butter", ingredients: "Store-bought Gnocchi, Butter, Sage" },
+        { title: "Greek Yogurt Bowl", ingredients: "Greek Yogurt, Honey, Walnuts" },
+        { title: "English Muffin Pizza", ingredients: "English Muffin, Pizza Sauce, Mozzarella" },
+        { title: "Stuffed Peppers", ingredients: "Bell Peppers, Ground Beef, Rice" }
     ];
 
-    function getRecipe() {
-        const randomIndex = Math.floor(Math.random() * recipes.length);
-        const recipe = recipes[randomIndex];
-        
-        document.getElementById('display').innerHTML = `
-            <div class="recipe-title">${recipe.title}</div>
-            <div class="ingredients">Requires: ${recipe.ingredients}</div>
+    function solveDinner() {
+        const meal = recipes[Math.floor(Math.random() * recipes.length)];
+        const resultDiv = document.getElementById('result');
+        resultDiv.innerHTML = `
+            <span class="meal-name">${meal.title}</span>
+            <span class="ingredients-list">Needs: ${meal.ingredients}</span>
         `;
     }
 </script>
