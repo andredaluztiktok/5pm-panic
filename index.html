@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The 3-Ingredient Dinner Generator</title>
+    <style>
+        :root {
+            --primary: #ff4757;
+            --dark: #2f3542;
+            --light: #ffffff;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--dark);
+            color: var(--light);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            text-align: center;
+        }
+        .container {
+            max-width: 400px;
+            padding: 20px;
+            border-radius: 15px;
+            background: rgba(255, 255, 255, 0.05);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+        }
+        h1 { font-size: 1.8rem; margin-bottom: 10px; }
+        p { color: #a4b0be; margin-bottom: 25px; }
+        #recipe-box {
+            min-height: 150px;
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 2px dashed #57606f;
+            border-radius: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .recipe-title { font-weight: bold; font-size: 1.2rem; color: var(--primary); margin-bottom: 5px; }
+        .ingredients { font-style: italic; font-size: 0.9rem; }
+        button {
+            background-color: var(--primary);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+        button:hover { transform: scale(1.05); }
+        button:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>5 PM Panic?</h1>
+    <p>Zero effort. 3 ingredients. Dinner solved.</p>
+    
+    <div id="recipe-box">
+        <div id="display">Click the button for a random 3-ingredient meal idea!</div>
+    </div>
+
+    <button onclick="getRecipe()">Solve Dinner</button>
+</div>
+
+<script>
+    const recipes = [
+        { title: "Cacio e Pepe", ingredients: "Pasta, Pecorino Cheese, Black Pepper" },
+        { title: "Black Bean Tacos", ingredients: "Tortillas, Canned Black Beans, Salsa" },
+        { title: "BBQ Chicken Thighs", ingredients: "Chicken Thighs, BBQ Sauce, Sweet Potato" },
+        { title: "Pesto Pasta", ingredients: "Pasta, Jarred Pesto, Cherry Tomatoes" },
+        { title: "Fancy Grilled Cheese", ingredients: "Sourdough, Brie Cheese, Green Apple" },
+        { title: "Egg Fried Rice", ingredients: "Leftover Rice, Eggs, Soy Sauce" },
+        { title: "Sheet Pan Sausage", ingredients: "Sausage Links, Bell Peppers, Onions" },
+        { title: "Grown-up Quesadilla", ingredients: "Tortilla, Goat Cheese, Spinach" }
+    ];
+
+    function getRecipe() {
+        const randomIndex = Math.floor(Math.random() * recipes.length);
+        const recipe = recipes[randomIndex];
+        
+        document.getElementById('display').innerHTML = `
+            <div class="recipe-title">${recipe.title}</div>
+            <div class="ingredients">Requires: ${recipe.ingredients}</div>
+        `;
+    }
+</script>
+
+</body>
+</html>
